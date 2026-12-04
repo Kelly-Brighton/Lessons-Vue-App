@@ -322,7 +322,7 @@
                     return this.order.name !== '' && this.order.phone !== '';
                 },
                 sortedLessons: function () {
-                    const lessons = this.lessons;
+                    const lessons = this.searchResults !== null ? this.searchResults : this.lessons;
                     
                     // Return default response when selection is at 'unknown'
                     if (this.sortType === 'unknown') {
