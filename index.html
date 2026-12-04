@@ -70,6 +70,9 @@
 
             <!--Display lessons-->
             <div v-else>
+                <div class="search-container">
+                    <input type="text" @input="searchLessons" class="search-input" v-model="searchTerm" placeholder="Search lessons...">
+                </div>
                 <div class="lesson-toolbar">
                     <div class="sorting-controls">
                         <label for="sort-select">Sort lessons by:</label>
@@ -131,7 +134,9 @@
                         phone: ''
                     },
                     lessonSorted: false,
-                    sortType: 'unknown'
+                    sortType: 'unknown',
+                    searchTerm: '',
+                    searchResults: null
                 }
             },
 
@@ -205,6 +210,27 @@
                     const url = LESSON_URL + "/lessons";
                     let response = await (fetch(url));
                     this.lessons = await response.json();
+                },
+
+                async searchLessons() {
+                    const searchTerm = this.searchTerm.trim();
+                    
+                    // If the search term is empty, clear the search results and return
+                    if(searchTerm === '') {
+                        this.searchResults = null;
+                        return;
+                    }
+
+                    // Construct the search URL with the encoded search term
+                    const url = LESSON_URL + "/search?search=" + encodeURIComponent(searchTerm);
+                    let response = await (fetch(url)); // Make the fetch request to the search endpoint
+
+                    if (response.ok) {
+                        this.searchResults = await response.json();
+                    }
+                    else{
+                        console.error("Unable to search for lessons.");
+                    }
                 },
 
                 // Check if the order information has been provided
@@ -297,7 +323,7 @@
                 },
                 sortedLessons: function () {
                     const lessons = this.lessons;
-
+                    
                     // Return default response when selection is at 'unknown'
                     if (this.sortType === 'unknown') {
                         return lessons;
