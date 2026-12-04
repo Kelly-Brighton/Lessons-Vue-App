@@ -343,7 +343,7 @@
                     return this.order.name !== '' && this.order.phone !== '';
                 },
                 sortedLessons: function () {
-                    const lessons = this.searchResults !== null ? this.searchResults : this.lessons;
+                    let lessons = this.searchResults !== null ? this.searchResults : this.lessons;
                     
                     // Find the selected teacher
                     if(this.selectedTeacher !== '') {
