@@ -73,6 +73,15 @@
                 <div class="search-container">
                     <input type="text" @input="searchLessons" class="search-input" v-model="searchTerm" placeholder="Search lessons...">
                 </div>
+                <div class="teacher-filter">
+                    <label for="teacher-select">Filter lessons by teacher:</label>
+                    <select id="teacher-select" v-model="selectedTeacher">
+                        <option value="">All Teachers</option>
+                        <option v-for="teacher in teachers" :key="teacher._id" :value="teacher._id">
+                            {{ teacher.firstName }} {{ teacher.lastName }}
+                        </option>
+                    </select>
+                </div>
                 <div class="lesson-toolbar">
                     <div class="sorting-controls">
                         <label for="sort-select">Sort lessons by:</label>
@@ -336,6 +345,19 @@
                 sortedLessons: function () {
                     const lessons = this.searchResults !== null ? this.searchResults : this.lessons;
                     
+                    // Find the selected teacher
+                    if(this.selectedTeacher !== '') {
+                        const teacher = this.teachers.find(item =>
+                            item._id === this.selectedTeacher
+                        );
+
+                        // Check whether teacher exists
+                        if(teacher) {
+                            lessons = lessons.filter(
+                                lesson => teacher.lessonIds.includes(lesson.id)
+                            );
+                        }
+                    }
                     // Return default response when selection is at 'unknown'
                     if (this.sortType === 'unknown') {
                         return lessons;

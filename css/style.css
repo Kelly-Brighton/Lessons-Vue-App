@@ -324,6 +324,24 @@
     color: #9ca3af;
 }
 
+.teacher-filter{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.teacher-filter select{
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
 @media (max-width: 650px) {
     .lesson-toolbar{
         flex-direction: column;
