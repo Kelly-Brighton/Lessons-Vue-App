@@ -136,12 +136,16 @@
                     lessonSorted: false,
                     sortType: 'unknown',
                     searchTerm: '',
-                    searchResults: null
+                    searchResults: null,
+                    teachers: [],
+                    selectedTeacher: ''
+
                 }
             },
 
             created() {
                 this.fetchData();
+                this.fetchTeachers();
             },
 
             methods: {
@@ -286,6 +290,14 @@
                         }
                     }
 
+                },
+
+                async fetchTeachers() {
+                    const url = LESSON_URL + "/teachers";
+                    let response = await (fetch(url));
+                    if(response.ok) {
+                        this.teachers = await response.json();
+                    }
                 },
 
                 imageAddress(product) {
